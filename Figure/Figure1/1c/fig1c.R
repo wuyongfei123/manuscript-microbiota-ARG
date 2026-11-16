@@ -7,7 +7,7 @@ library(ggExtra)
 library(readr)
 
 # 设置文件路径
-merged_data <-read_excel("ARG-abundance-prevalence.csv")
+merged_data <-read_csv("ARG-abundance-prevalence.csv")
 
 # 绘图
 p <- ggplot(merged_data, aes(x = Prevalence_percent, y = Log2_Abundance)) +

@@ -8,6 +8,9 @@ library(readr)
 # 读取数据
 pcoa_points_filtered <- read_csv("pcoa_points.csv") 
 
+xlab <- "PCoA1 (30.16%)"
+ylab <- "PCoA2 (12.43%)"
+
 p <- ggplot(pcoa_points_filtered, aes(x = V1 * (-1), y = V2 * (-1), color = group)) +
   geom_point(size = 3, alpha = 0.7) +  
   labs(x = xlab, y = ylab, color = "Gut Location") +  

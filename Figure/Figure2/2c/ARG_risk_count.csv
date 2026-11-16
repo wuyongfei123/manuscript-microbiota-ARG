@@ -1,0 +1,22 @@
+Risk_Level,Drug_Class,Count
+Risk I,aminoglycoside,4
+Risk I,lincosamide,3
+Risk I,multidrug,5
+Risk I,tetracycline,12
+Risk II,aminoglycoside,8
+Risk II,diaminopyrimidine,4
+Risk II,multidrug,7
+Risk III,aminoglycoside,5
+Risk III,macrolide,3
+Risk III,multidrug,7
+Risk III,phenicol,3
+Risk III,tetracycline,4
+Risk IV,aminoglycoside,8
+Risk IV,multidrug,8
+Risk V,aminoglycoside,8
+Risk V,diaminopyrimidine,5
+Risk V,fluoroquinolone,3
+Risk V,multidrug,10
+Risk V,nitroimidazole,4
+Risk V,penam,4
+Risk V,tetracycline,3

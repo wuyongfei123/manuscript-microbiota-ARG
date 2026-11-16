@@ -15,7 +15,7 @@ rownames(upset_data) <- upset_data[, 1]
 upset_data <- upset_data[, -1]           
 
 # 确保列顺序
-desired_order <- c("Stomach", "small_intestine", "large_intestine", "Feces")
+desired_order <- c("Stomach", "Small_intestine", "Large_intestine", "Feces")
 if (all(desired_order %in% colnames(upset_data))) {
   upset_data <- upset_data[, desired_order]
 } else {
@@ -72,7 +72,8 @@ library(ggplot2)
 library(ggpubr)   
 
 #取前30个log10丰度最大的ARG
-top_30_args_final_data <- read_csv("gut_shared_ARGs_abundance_count.csv")
+top_30_args_final_data <- read_csv("gut_shared_ARGs_abundance_count.csv")%>%
+  pivot_wider(names_from = Metric, values_from = Value)
 
 my_theme <- theme(
   text = element_text(family = "Arial", face = "bold", size = 14),  
@@ -100,11 +101,10 @@ p_combined <- ggplot() +
            fill = "#efe59a", width = 0.4, position = position_nudge(x = 0.2)) +
   # 设置双Y轴
   scale_y_continuous(
-    name = "Shared ARGs Abundance(Log10)(TPM)",
+    name = "Shared ARGs Abundance(Log10)(GPM)",
     sec.axis = sec_axis(~ . * 300, name = "Shared ARGs Count")
   ) +
   labs(
-    #title = "Top 30 Shared ARGs in 4 Gut Locations",
     x = "ARGs Type"
   ) +
   theme_minimal() +  #

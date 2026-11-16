@@ -43,25 +43,22 @@ size_mapping <- c(
   "MSD-ZheJiang" = 2.5        
 )
 
+xlab <- "PCoA1 (28.87%)"
+ylab <- "PCoA3 (12.95%)"
 
 p1 <- ggplot(pcoa_points_filtered, aes(x = V1, y = V3, color = application)) +
   geom_point(aes(shape = shape_id, size = shape_id), show.legend = TRUE) +
   scale_size_manual(values = size_mapping, guide = "none") +
-  stat_ellipse(geom = "path", 
-               aes(group = application, color = application), 
-               linetype = "dashed", 
-               level = 0.95, 
-               size = 1) + 
   labs(x = xlab, y = ylab, 
        color = "Application",
        shape = "Breed-Collecting place") +
   theme_bw() +
   theme(
     plot.title = element_text(size = 12, hjust = 0.8),
-    axis.title = element_text(family = "Arial", face = "bold", size = 14),
-    axis.text = element_text(family = "Arial", face = "bold", size = 14),
-    legend.title = element_text(family = "Arial", face = "bold", size = 10),
-    legend.text = element_text(family = "Arial", face = "bold", size = 10)
+    axis.title = element_text(family = "Arial", size = 14),
+    axis.text = element_text(family = "Arial", size = 14),
+    legend.title = element_text(family = "Arial", size = 10),
+    legend.text = element_text(family = "Arial", size = 10)
   ) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_vline(xintercept = 0, linetype = "dashed") +

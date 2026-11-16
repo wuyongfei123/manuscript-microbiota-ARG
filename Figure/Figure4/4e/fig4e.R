@@ -4,44 +4,24 @@ rm(list = ls())
 library(readr)   
 library(dplyr)   
 library(tidyr)
+library(ggplot2)
 
 arg_breed_ARG_sum <- read_csv("CC_ARG_breed.csv")
 
-# 获取每个品种内的Top5 ARG type丰度
-arg_breed_top5 <- arg_breed_ARG_sum %>%
-  group_by(Breed) %>% 
-  mutate(Rank = rank(-Total_Abundance, ties.method = "first")) %>% 
-  filter(Rank <= 5) %>% 
-  ungroup() %>%
-  select(-Rank) 
-
-# 获取ARG type并累加为 "Other"
-arg_breed_other <- arg_breed_ARG_sum %>%
-  anti_join(arg_breed_top5, by = c("Breed", "ARG_type")) %>% 
-  group_by(Breed) %>%
-  summarise(
-    ARG_type = "Other", 
-    Total_Abundance = sum(Total_Abundance) 
-  )
-
-# 合并 Top 5 和 "Other"
-arg_breed_final <- bind_rows(arg_breed_top5, arg_breed_other)
-
-
-# 加载所需的库
-library(ggplot2)
-library(dplyr)
-
 # 定义 Breed 的顺序
 breed_order <- c(
-  "MAL", "CVD", "MSD", "PKD", "SRD", "LAD", "SXD"
+  "MAL", "CVD", "MSD", "PKD","LAD", "SRD",  "SXD"
 )
 
 custom_colors <- c(
-  "lnuC" = "#e48fa7",  
-  "FosXCC" = "#efb4ad",
-  "Mef(En2)" = "#547295",
-  "APH(3')-IIIa" = "#dae8f8",
+  "lnuC" = "#e48fa7", 
+  "npmA" = "#efb4ad",
+  "tet(44)" = "#547295",
+  "ErmF" = "#dae8f8",
+  "nimA" = "#82baab",
+  "tet(32)" = "#cee4de",
+  "poxtA" = "#d9cf99",
+  "cfrE" = "#f0ecd7",
   "tet(O)" = "#c35171", 
   "tet(W)" = "#aad5f8",  
   "tet(Q)" = "#5184b3",
@@ -55,15 +35,19 @@ arg_breed_final <- arg_breed_final %>%
   ungroup() 
 
 
-desired_Best_Hit_ARO_order <- c(
+desired_ARG_type_order <- c(
   "Other",
-  "FosXCC",
-  "lnuC",
+  "cfrE" ,
+  "npmA",
+  "nimA" ,
+  "tet(32)",
+  "poxtA" ,
+  "lnuC", 
   "tet(O)", 
-  "APH(3')-IIIa",
+  "ErmF" ,
   "tet(W)",  
   "tet(Q)",
-  "Mef(En2)"
+  "tet(44)"
 )
 
 arg_breed_final$ARG_type <- factor(
@@ -73,8 +57,9 @@ arg_breed_final$ARG_type <- factor(
 
 
 p2 <- ggplot(data = arg_breed_final, aes(x = Breed, y = Total_Abundance, fill = ARG_type)) +
-  geom_bar(stat = "identity", position = "stack") +
+  geom_bar(stat = "identity", position = "fill") +
   scale_fill_manual(values = custom_colors) +
+  scale_y_continuous(labels = scales::percent_format()) + 
   theme_minimal() +
   labs(x = "Breed", y = "Total Abundance of ARGs", fill = "ARG type") +
   theme(

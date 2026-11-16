@@ -6,27 +6,9 @@ library(readr)
 library(multcompView)
 
 Breed_ARG_data <- read_csv("Feces_breed_abundance.csv")
+letter_df <- read_csv("letter_df.csv")
 
-
-comparisons <- combn(unique(Breed_ARG_data$Breed), 2, simplify = FALSE)
-p_values <- sapply(comparisons, function(x) {
-  wilcox.test(total_abundance ~ Breed, data = Breed_ARG_data%>% filter(Breed %in% x))$p.value
-})
-
-
-p_values_adj = p_values
-
-names(p_values_adj) <- sapply(comparisons, function(x) paste(x, collapse = "-"))
-
-
-letters <- multcompLetters(p_values_adj)$Letters
-
-
-letter_df <- data.frame(Breed = unique(Breed_ARG_data $Breed), letter = letters)
-
-
-Breed_order <- c("LCW","LSD","CHP","ZSP","JRD","YXP","MWD","TWD","SPD","SXD","JYP","PTB")
-
+Breed_order <- c("LCW","CHP","LSD","ZSP","JRD","YXP","MWD","TWD","SPD","JYP","SXD","PTB")
 
 Breed_ARG_data$Breed<- factor(Breed_ARG_data$Breed, levels = Breed_order)
 

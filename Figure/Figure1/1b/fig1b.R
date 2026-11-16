@@ -1,14 +1,13 @@
 rm(list = ls())
 
 library(readr)
-library(readxl)
 library(ggplot2)
 library(dplyr)
 library(scales)  # 用于百分比格式
 library(ggforce)
 
-Drug_class_abundance <- read_excel("Drug_ARGs_abundance.xlsx")
-Drug_class_count <- read_excel("Drug_ARGs_number.xlsx")
+Drug_class_abundance <- read_csv("Drug_ARGs_abundance.csv")
+Drug_class_count <- read_csv("Drug_ARGs_number.csv")
 
 #丰度
 # 计算百分比
@@ -19,18 +18,16 @@ Drug_class_abundance$Drug_Class <- factor(Drug_class_abundance$Drug_Class, level
 
 # 定义固定颜色
 colors <- c(
-colors <- c(
-  "glycopeptide" = "#DC9FC8",
-  "nitroimidazole" = "#C1E7BD",
   "tetracycline" = "#9EC9EB",
-  "Others" = "#B0ACAB",
-  "aminoglycoside" ="#ACD68E",
-  "macrolide" =  "#8DA0CB",
-  "phenicol" =  "#dc9fa9",
-  "multidrug" = "#D8C4E9", 
   "lincosamide" = "#89D1CE" ,
-  "diaminopyrimidine" = "#C8B291"
-)
+  "multidrug" = "#D8C4E9", 
+  "phenicol" =  "#dc9fa9",
+  "aminoglycoside" ="#ACD68E",
+  "nitroimidazole" = "#DC9FC8",
+  "sulfonamide" = "#C1E7BD",
+  "Others" = "#B0ACAB",
+  "diaminopyrimidine" = "#FCE693",
+  "macrolide" =  "#8DA0CB"
 )
 
 
@@ -83,16 +80,16 @@ Drug_class_count$Drug_Class <- factor(Drug_class_count$Drug_Class, levels = uniq
 
 # 定义固定颜色
 colors <- c(
-  "glycopeptide" = "#DC9FC8",
-  "nitroimidazole" = "#C1E7BD",
   "tetracycline" = "#9EC9EB",
-  "Others" = "#B0ACAB",
-  "aminoglycoside" ="#ACD68E",
-  "macrolide" =  "#8DA0CB",
-  "phenicol" =  "#dc9fa9",
-  "multidrug" = "#D8C4E9", 
   "lincosamide" = "#89D1CE" ,
-  "phosphonic acid" = "#C8B291"
+  "multidrug" = "#D8C4E9", 
+  "phenicol" =  "#dc9fa9",
+  "aminoglycoside" ="#ACD68E",
+  "nitroimidazole" = "#DC9FC8",
+  "sulfonamide" = "#C1E7BD",
+  "Others" = "#B0ACAB",
+  "diaminopyrimidine" = "#FCE693",
+  "macrolide" =  "#8DA0CB"
 )
 
 p2 <- ggplot() + 

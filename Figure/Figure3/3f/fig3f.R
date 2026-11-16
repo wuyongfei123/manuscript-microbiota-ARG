@@ -17,7 +17,7 @@ library(pheatmap)
 custom_colors <- colorRampPalette(c("#335C8C", "white", "#C22E26"))(100)
 
 # 确保列名顺序
-desired_order <- c("Stomach", "small_intestine", "large_intestine", "Feces")
+desired_order <- c("Stomach", "Small_intestine", "LSarge_intestine", "Feces")
 merged_data_matrix <- merged_data_matrix[, desired_order]
 
 # 绘制热图
@@ -36,6 +36,7 @@ p <- pheatmap(
   fontsize_col = 15,  
   scale = "row",   
   angle_col = 0       
+)
 
 p
 

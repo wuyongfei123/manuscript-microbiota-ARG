@@ -2,14 +2,14 @@
 rm(list=ls())
 
 # 加载R包
-library(ggplot2)    # 画图
-library(vegan)      # 用于计算距离和PCoA
-library(dplyr)      # 数据操作
-library(readxl)     # 读取Excel数据
-library(tibble)     # 用于处理行名和列名
+library(ggplot2)    
+library(vegan)      
+library(dplyr)      
+library(readxl)     
+library(tibble)     
 library(readr)
 
-pcoa_points_filtered <- read_csv("D:/2025_1162_duck_args/文章/数据和代码/source_data_script/Figure/Figure4/4b/Feces_Breed_pcoa_points.csv")
+pcoa_points_filtered <- read_csv("Feces_Breed_pcoa_points.csv")
 
 # 定义形状映射(只有shishi)
 shape_mapping <- c(
@@ -43,6 +43,8 @@ size_mapping <- c(
   "CHP-ShiShi" =3     
 )
 
+xlab <- "PCoA1 (46.1%)"
+ylab <- "PCoA2 (19.54%)"
 
 p1 <- ggplot(pcoa_points_filtered, aes(x = V1, y = V2, color = Application)) +
   geom_point(aes(shape = Breed_city, size = Breed_city), show.legend = TRUE) +

@@ -10,17 +10,17 @@ library(tidyverse)
 wide_data <- read_csv("feces_high_risk_ARG_breed_abundance.csv")
 
 # 设置行名为第一列
-wide_data <- column_to_rownames(wide_data, var = "ARG_type")
+wide_data <- column_to_rownames(wide_data, var = "ARG")
 # merged_data转为数值型矩阵
 merged_data_matrix <- as.matrix(wide_data)
 
 #画图
 library(pheatmap)
 # 自定义颜色
-custom_colors <- colorRampPalette(c("white","#C9E1BD","#f0a5c0"))(100)
+custom_colors <- colorRampPalette(c("white","#98B6C2","#f0C2A2"))(100)
 
 # 确保列名顺序
-desired_order <- c("LCW","LSD","CHP","ZSP","JRD","YXP","MWD","TWD","SPD","SXD","JYP","PTB")
+desired_order <- c("LCW","CHP","LSD","ZSP","JRD","YXP","MWD","TWD","SPD","JYP","SXD","PTB")
 merged_data_matrix <- merged_data_matrix[, desired_order]
 
 #创建分组注释数据框
@@ -46,7 +46,6 @@ p <- pheatmap(
   cluster_cols = FALSE,   
   annotation_col = annotation_df, 
   annotation_colors = annotation_colors, 
-  #main = "Heatmap of different Breed and High Risk ARGs(Feces)",
   show_rownames = TRUE,
   show_colnames = TRUE,
   fontsize_row = 13,  

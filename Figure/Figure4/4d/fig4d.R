@@ -6,20 +6,7 @@ library(readr)
 library(multcompView)
 
 merge_data <- read_csv("CC_breed_abundance.csv")
-
-
-comparisons <- combn(unique(merge_data$Breed), 2, simplify = FALSE)
-p_values <- sapply(comparisons, function(x) {
-  wilcox.test(Total_Abundance ~ Breed, data = merge_data %>% filter(Breed %in% x))$p.value
-})
-p_values_adj=p_values
-
-names(p_values_adj) <- sapply(comparisons, function(x) paste(x, collapse = "-"))
-
-letters <- multcompLetters(p_values_adj)$Letters
-
-
-letter_df <- data.frame(Breed = unique(merge_data$Breed), letter = letters)
+letter_df <- read_csv("letter_df.csv")
 
 custom_colors <- c(
   "MAL" = "#58ae9a",  

@@ -33,13 +33,13 @@ custom_shapes <- c(
 
 
 # 读取数据
-arg_abundance_richness_data <- read_excel("sample_ARG_abun_richness.csv")
+final_data <- read_csv("sample_ARG_abun_richness.csv")
 
 
 # 设置 gut_locations 列为因子并指定顺序
 final_data$gut_locations <- factor(
   final_data$gut_locations, 
-  levels = c("GS", "MS", "DC", "JC", "IC", "CC", "CR", "Feces") 
+  levels = c("GS", "MS", "DC", "JC", "IC", "CC", "CR", "Feces") )
 
 # 绘制图表
 p <- ggplot(final_data, aes(x = ARG_Count, y = Abundance_log10, color = gut_locations, shape = gut_locations)) +
@@ -49,7 +49,7 @@ p <- ggplot(final_data, aes(x = ARG_Count, y = Abundance_log10, color = gut_loca
   theme_minimal() +  
   labs(
     x = "ARGs richness", 
-    y = "ARGs abundance (log10)(TPM)",  
+    y = "ARGs abundance (log10)(GPM)",  
     color = "Gut Location",  
     shape = "Gut Location"  
   ) +

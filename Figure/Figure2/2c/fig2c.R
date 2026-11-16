@@ -7,14 +7,7 @@ library(readr)
 library(htmlwidgets)
 
 # 读取数据
-Duck_ARG_risk_data <- read_csv("ARG_risk.csv")
-merged_data <- Duck_ARG_risk_data[, c(2, 3)]
-
-# 按Risk Level + Drug Class 统计数量
-merged_data <- merged_data %>%
-  group_by(Risk_Level, Drug_Class) %>%
-  summarise(Count = n(), .groups = "drop") %>%
-  filter(Count > 2)  # 只保留数量>2的
+merged_data <- read_csv("ARG_risk_count.csv")
 
 # 1. 创建节点
 all_risks <- sort(unique(merged_data$Risk_Level))

@@ -6,7 +6,7 @@ library(dplyr)
 library(readr)
 
 # 读取数据
-Duck_Human_ARG_data <- read_csv("Duck_Human_high_risk_ARG.csv")
+Duck_Human_ARG_data <- read_excel("Duck_Human_high_risk_ARG.xlsx")
 
 
 # 提取数值矩阵
@@ -31,7 +31,7 @@ p1 <- ggplot(combined_melt, aes(x = Indicator, y = ARG_type)) +
     colors = c("#2166AC", "#92C5DE", "#F7F7F7", "#F4A582", "#B2182B"),
     values = c(0, 0.25, 0.5, 0.75, 1),
     name = "Z-score",
-    limits = c(-2.5, 4.5),  
+    limits = c(-2, 3),  
     oob = scales::squish 
   ) +
   labs(x = "Indicator", y = "ARG type") +
