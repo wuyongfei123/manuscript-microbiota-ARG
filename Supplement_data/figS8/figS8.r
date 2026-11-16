@@ -1,26 +1,31 @@
-#if (!require("CMplot")) install.packages("CMplot")
-library(CMplot)
-library(data.table)
-
-files = list.files(pattern = '*.txt')
-for (file in files){
-	file_name = gsub("^Pvalue_|.txt$","", file)
-	y_name = paste0('-log10(P)',' ',file_name)
-	data = fread(file,header=T)
-	data = as.data.frame(data)
-	data = data[,c(1,2,4)]
-	names(data) = c('CHR','POS','P_Dom')
-	data$SNP = paste0(data$CHR,':',data$POS)
-	data = na.omit(data)
-	data = data[,c(4,1,2,3)]
-	region_data = data[data$CHR == 1 & data$POS >131820000 & data$POS < 131830000,]
-	max_P = region_data[which.max(region_data$P_Dom),]
-	topSNP = max_P$SNP
-	col.QQ.D = '#638DEE'
-	p_value = 10^-data$P_Dom
-	z = qnorm(p_value/2)
-	lambda = round(median(z^2,na.rm = TRUE)/0.4549,3)
-	QQ_main_name = paste0(file_name,'(λ=',lambda,')')
-	CMplot(data,plot.type="q",conf.int.col='grey',LOG10=F,box=FALSE,
-		file="pdf",file.name=file_name,main = QQ_main_name,file.output=TRUE,dpi=300,verbose=TRUE)
-	}
+data = read.table('IC.MC.txt',header = T)
+names(data)[1:3] = c('id','PeakSNP','traits')
+data = data[data$PeakSNP != './.',]
+data$PeakSNP = factor(data$PeakSNP,levels = c('A/A','G/A','G/G'))
+my.group = list(c('A/A','G/A'),c('G/G','A/A'),c('G/A','G/G'))
+Group.col = c("#c74546","#93cc82","#4d97cd")
+library(ggplot2)
+library(ggpubr)
+file_name = 'figS8.pdf'
+p = ggboxplot(data, x="PeakSNP", y="traits", color = "PeakSNP",palette = Group.col, 
+              width = 0.5, size = 0.6, fatten = 1, alpha = 0.6, outlier.shape = NA)+
+  #geom_jitter(aes(color = Group), size = 2) +
+  geom_violin(aes(fill = PeakSNP), color = NA, alpha = 0.6, width = 0.5, trim = TRUE, scale = "width") + 
+  geom_point(aes(color = PeakSNP, fill = PeakSNP), show.legend = FALSE, 
+             position = position_jitter(seed = 123456, width = 0.2), shape = 21, size = 1) +
+  stat_compare_means(comparisons=my.group)+ # Add pairwise 
+  #stat_compare_means(label.y = 4,label.x = 0.7) +# Add global p-value
+  # annotate("text",x=c(1,2,3),y=-0.5,label=c("n = 75","n = 154","n = 67"),size=5) +
+  theme_bw() +
+  theme(panel.grid = element_blank(),
+        plot.title = element_text(size = 14,face = 'bold',hjust = 0.5),
+        axis.text.x = element_text(size = 17),axis.text.y = element_text(size = 17),
+        axis.title = element_text(size = 18),
+        legend.position = 'none'
+  ) +
+  labs(
+    title = 'IC',
+    x = "",
+    y = "Abundance (TPM)"
+  )
+ggsave(p,filename = file_name, width = 4,height = 5)

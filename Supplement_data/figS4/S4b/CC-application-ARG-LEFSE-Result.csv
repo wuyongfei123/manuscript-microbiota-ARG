@@ -1,0 +1,13 @@
+Comparison,Taxa,Method,Group,LDA,P,Significance
+dual_type - egg_type - MAL - meat_type,tet(Q),LEfSe,MAL,5.1 ,4.51E-20,***
+dual_type - egg_type - MAL - meat_type,tet(O),LEfSe,meat_type,4.7 ,1.52E-10,***
+dual_type - egg_type - MAL - meat_type,tet(W),LEfSe,meat_type,4.6 ,1.26E-12,***
+dual_type - egg_type - MAL - meat_type,poxtA,LEfSe,dual_type,4.2 ,4.29E-34,***
+dual_type - egg_type - MAL - meat_type,cfrE,LEfSe,egg_type,4.1 ,6.07E-16,***
+dual_type - egg_type - MAL - meat_type,tet(44),LEfSe,meat_type,4.1 ,7.17E-06,***
+dual_type - egg_type - MAL - meat_type,EreD,LEfSe,egg_type,4.0 ,4.81E-30,***
+dual_type - egg_type - MAL - meat_type,tet(X),LEfSe,egg_type,4.0 ,1.28E-28,***
+dual_type - egg_type - MAL - meat_type,npmA,LEfSe,meat_type,3.9 ,1.57E-14,***
+dual_type - egg_type - MAL - meat_type,tet(32),LEfSe,meat_type,3.9 ,2.47E-22,***
+dual_type - egg_type - MAL - meat_type,ErmF,LEfSe,MAL,3.9 ,2.34E-06,***
+dual_type - egg_type - MAL - meat_type,tet(40),LEfSe,meat_type,3.8 ,7.85E-15,***

@@ -1,54 +1,53 @@
-rm(list = ls())
+# 清空环境并设置工作目录
+rm(list=ls())
 
-library(readxl)
-library(fmsb)
-library(scales)
-
-results <- read_excel("不同因素对耐药组的影响.xlsx")
-
-# 使用 rda R²
-radar_data <- results %>%
-  dplyr::select(Variable, R2_rda, P_PERMANOVA) %>%
-  arrange(desc(R2_rda))
-
-# 把变量名设为行名
-radar_data <- as.data.frame(radar_data)
-rownames(radar_data) <- radar_data$Variable
-radar_data$Variable <- NULL
+# 加载必要的包
+library(ggplot2)
+library(readr)
 
 
-max_val <- max(radar_data$R2_rda, na.rm = TRUE)
+# 加载数据
+combined_data <- read_csv("combined_data.csv")
+final_letter_df <- read_csv("final_letter_df.csv")
 
-radar_plot_data <- rbind(
-  max = rep(max_val, nrow(radar_data)),
-  min = rep(0, nrow(radar_data)),
-  values = radar_data$R2_rda
-)
+combined_data <- combined_data %>%
+  mutate(Type = factor(Type, levels = c(
+    "MAL", "meat_type", "dual_type", "egg_type",
+    "meat_type vs. egg_type", "MAL vs. meat_type", "meat_type vs. dual_type",
+    "MAL vs. egg_type", "MAL vs. dual_type", "dual_type vs. egg_type"
+  )))
 
-colnames(radar_plot_data) <- rownames(radar_data)
-radar_plot_data <- as.data.frame(radar_plot_data)
+final_letter_df <- final_letter_df %>%
+  mutate(Type = factor(Type, levels = levels(combined_data$Type)))
 
-# 所有变量 P = 0.001 → 全部 "***"
-radar_data$Sig <- "***"
+# 箱线图
+p <- ggplot(combined_data, aes(x = Type, y = Distance, fill = Type)) +
+  geom_boxplot(width = 0.6, outlier.shape = 21) +
+  scale_fill_manual(values = c("#d62728", "#2ca02c", "#1f77b4", "#ff7f0e", "#9467bd",
+                               "#d781b0", "#9a6c5c", "#72c5d9", "#7e9a5c", "#BE9E33")) +
+  labs(
+    x = "Application",
+    y = "Distance(Bray-Curtis)"
+  ) +
+  geom_text(
+    data = final_letter_df, 
+    aes(x = Type, y = max(combined_data$Distance) * 1.3, label = letter), 
+    size = 6,
+    family = "Arial",  
+  ) +
+  theme_bw(base_size = 14) +
+  theme(
+    panel.grid.major = element_blank(),  
+    panel.grid.minor = element_blank(),  
+    text = element_text(family = "Arial"),  
+    axis.text.x = element_text(angle = 45, hjust = 1, size = rel(1.0)),  
+    axis.text.y = element_text(size = rel(1.0)),  
+    axis.title.x = element_text(size = rel(1.1)),  
+    axis.title.y = element_text(size = rel(1.1)),  
+    panel.border = element_rect(size = 0.7), 
+    plot.title = element_text(hjust = 0.5),
+    legend.position = "none"
+  )
 
-# 把星号加到变量名
-new_names <- paste0(rownames(radar_data), " ", radar_data$Sig)
 
-# 更新列名
-colnames(radar_plot_data) <- new_names
-
-
-radarchart(
-  radar_plot_data,
-  axistype = 1,
-  pcol = "#2C7BB6",
-  pfcol = scales::alpha("#2C7BB6", 0.4),
-  plwd = 2,
-  cglcol = "grey80",
-  cglty = 1,
-  axislabcol = "grey30",
-  caxislabels = seq(0, ceiling(max_val*100)/100, length.out = 5),
-  vlcex = 1.1
-)
-
-
+p
