@@ -172,7 +172,7 @@ width_ratios <- c(
   "Lys-type genus" = 0.3
 )
 
-# 9. 手动拼接
+# 9. 拼接
 all_grobs <- c(list(p_first$gtable), other_grobs)
 width_ratios_combined <- c(width_ratios[1], width_ratios[-1])
 

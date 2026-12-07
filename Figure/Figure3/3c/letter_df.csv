@@ -1,5 +1,7 @@
-gut_locations,letter
-Feces,a
-Large_intestine,b
-Stomach,c
-Small_intestine,d
+comparison,p
+Feces vs Large_intestine,4.63E-07
+Feces vs Stomach,9.47E-39
+Feces vs Small_intestine,4.67E-71
+Large_intestine vs Stomach,3.34E-42
+Large_intestine vs Small_intestine,2.32E-97
+Stomach vs Small_intestine,1.25E-06

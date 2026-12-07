@@ -1,0 +1,22 @@
+Symbol_KO,group1,group2,p,significance,y_max,y_position
+dacB-K07259,DAP-type genus from Bacteroidaceae,Other DAP-type genus,3.868271169123844e-11,***,1.5,1.3499999999999999
+dacB-K07259,DAP-type genus from Bacteroidaceae,Lys-type genus,6.891015806145508e-4,***,1.5,1.4249999999999998
+"dacC, dacA, dacD-K07258",DAP-type genus from Bacteroidaceae,Other DAP-type genus,1.3049857033493159e-6,***,1.5,1.3499999999999999
+"dacC, dacA, dacD-K07258",DAP-type genus from Bacteroidaceae,Lys-type genus,0.049968817612068124,*,1.5,1.4249999999999998
+dgkA-K00887,DAP-type genus from Bacteroidaceae,Lys-type genus,4.220074205551296e-4,***,1.5,1.3499999999999999
+dgkA-K00887,Other DAP-type genus,Lys-type genus,5.907035062324756e-13,***,1.5,1.4249999999999998
+ftsI-K03587,DAP-type genus from Bacteroidaceae,Other DAP-type genus,1.2956569534130647e-6,***,1.5,1.3499999999999999
+ftsI-K03587,DAP-type genus from Bacteroidaceae,Lys-type genus,6.619309640801424e-4,***,1.5,1.4249999999999998
+mrdA-K05515,DAP-type genus from Bacteroidaceae,Other DAP-type genus,0.015713184735062558,*,1.5,1.3499999999999999
+mrdA-K05515,DAP-type genus from Bacteroidaceae,Lys-type genus,6.619309640801424e-4,***,1.5,1.4249999999999998
+mrdA-K05515,Other DAP-type genus,Lys-type genus,0.0030110151813924698,**,1.5,1.5
+mtgA-K03814,DAP-type genus from Bacteroidaceae,Other DAP-type genus,1.1230161313460854e-28,***,1.5,1.3499999999999999
+mtgA-K03814,DAP-type genus from Bacteroidaceae,Lys-type genus,0.00801208286464164,**,1.5,1.4249999999999998
+murE-K01928,DAP-type genus from Bacteroidaceae,Lys-type genus,4.7859708287895495e-5,***,1.5,1.3499999999999999
+murE-K01928,Other DAP-type genus,Lys-type genus,2.9246120411421547e-73,***,1.5,1.4249999999999998
+pbp5-K18149,Other DAP-type genus,Lys-type genus,3.706772942523127e-7,***,1.5,1.3499999999999999
+pbpA-K05364,DAP-type genus from Bacteroidaceae,Other DAP-type genus,0.018084863519573002,*,1.5,1.3499999999999999
+spoVD-K08384,DAP-type genus from Bacteroidaceae,Other DAP-type genus,1.7667322798788442e-4,***,1.5,1.3499999999999999
+spoVD-K08384,Other DAP-type genus,Lys-type genus,0.005429508273750839,**,1.5,1.4249999999999998
+vanY-K07260,DAP-type genus from Bacteroidaceae,Lys-type genus,0.005640687109472627,**,1.5,1.3499999999999999
+vanY-K07260,Other DAP-type genus,Lys-type genus,0.0179918728563998,*,1.5,1.4249999999999998
